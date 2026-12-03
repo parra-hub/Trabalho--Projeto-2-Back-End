@@ -1,0 +1,12 @@
+body { font-family: Arial, sans-serif; margin: 20px; }
+video { display: block; width: 320px; max-width: 100%; margin-top: 10px; }
+article { margin-bottom: 25px; }
+input, button { margin: 4px; }
+
+body { max-width: 760px; margin: 28px auto; padding: 0 16px; color: #19293b; }
+form { padding: 12px; background: #f0f4f8; border-radius: 6px; }
+#login label, #cadastro label { display: block; margin-bottom: 8px; }
+input, textarea, button, select { font: inherit; }
+textarea { vertical-align: middle; }
+button { cursor: pointer; }
+#erro { color: #933020; }
