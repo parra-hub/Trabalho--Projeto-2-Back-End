@@ -1,10 +1,11 @@
+"""Define a senha de um usuário pelo terminal.
+
+Usa o mesmo model da aplicação web, sem precisar do Flask.
+"""
 from getpass import getpass
 
-import bcrypt
-
-from app import app
-from database import get_connection
 from models.usuario import Usuario
+from models.validacao import DadosInvalidos
 
 
 def definir_senha():
@@ -13,22 +14,16 @@ def definir_senha():
         print('Informe um ID numérico válido.')
         return
     usuario_id = int(texto)
-    db = get_connection()
-    with db.cursor(dictionary=True) as cursor:
-        usuario = Usuario(cursor)
-        if not usuario.obter(usuario_id):
-            print('Usuário não encontrado.')
-            return
-        senha = getpass('Senha para o site: ')
-        if len(senha) < 8 or len(senha.encode()) > 72:
-            print('Use pelo menos 8 caracteres e no máximo 72 bytes.')
-            return
-        senha_hash = bcrypt.hashpw(senha.encode(), bcrypt.gensalt())
-        usuario.definir_senha(usuario_id, senha_hash.decode())
-        db.commit()
+    if not Usuario.obter(usuario_id):
+        print('Usuário não encontrado.')
+        return
+    try:
+        Usuario.definir_senha(usuario_id, getpass('Senha para o site: '))
+    except DadosInvalidos as erro:
+        print(erro)
+        return
     print('Senha salva. Você já pode entrar no catálogo.')
 
 
 if __name__ == '__main__':
-    with app.app_context():
-        definir_senha()
+    definir_senha()
